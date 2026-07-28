@@ -3,6 +3,7 @@ view\TelaReceitas$1.class
 view\TelaIA$1.class
 model\Usuario.class
 view\TelaDespesas$1.class
+view\TelaCadastro$2.class
 model\Despesa.class
 view\TelaCadastro$1.class
 view\TelaCadastro.class

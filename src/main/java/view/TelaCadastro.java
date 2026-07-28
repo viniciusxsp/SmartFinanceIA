@@ -4,9 +4,10 @@
  */
 package view;
 
-import dao.UsuarioDAO;
+import java.awt.HeadlessException;
 import javax.swing.JOptionPane;
 import model.Usuario;
+import service.UsuarioService;
 
 /**
  *
@@ -77,23 +78,26 @@ public class TelaCadastro extends javax.swing.JFrame {
                 .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtNome)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(txtConfirmarSenha)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
-                            .addComponent(txtSenha, javax.swing.GroupLayout.Alignment.LEADING))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 64, Short.MAX_VALUE))
+                            .addComponent(txtConfirmarSenha))
+                        .addGap(23, 23, 23)
                         .addComponent(jButton1)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton2)
-                        .addGap(23, 23, 23))))
+                        .addComponent(jButton2))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(txtSenha, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
+                                .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(txtNome, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtEmail, javax.swing.GroupLayout.Alignment.LEADING))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -127,17 +131,46 @@ public class TelaCadastro extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        Usuario usuario = new Usuario();
+       Usuario usuario = new Usuario();
 
-        usuario.setNome(txtNome.getText());
-        usuario.setEmail(txtEmail.getText());
-        usuario.setSenha(String.valueOf(txtSenha.getPassword()));
+usuario.setNome(txtNome.getText());
+usuario.setEmail(txtEmail.getText());
+usuario.setSenha(String.valueOf(txtSenha.getPassword()));
 
-        UsuarioDAO dao = new UsuarioDAO();
-        dao.cadastrar(usuario);
+UsuarioService service = new UsuarioService();
 
-        JOptionPane.showMessageDialog(this,
-        "Usuário cadastrado com sucesso!");
+try {
+
+    service.cadastrar(usuario);
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Usuário cadastrado com sucesso!"
+    );
+
+    txtNome.setText("");
+    txtEmail.setText("");
+    txtSenha.setText("");
+    txtConfirmarSenha.setText("");
+
+} catch (IllegalArgumentException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Atenção",
+            JOptionPane.WARNING_MESSAGE
+    );
+
+} catch (HeadlessException e) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Erro ao cadastrar usuário: " + e.getMessage(),
+            "Erro",
+            JOptionPane.ERROR_MESSAGE
+    );
+}
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
